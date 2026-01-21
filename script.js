@@ -80,17 +80,20 @@ if (applicationForm) {
         submitButton.textContent = 'Submitting...';
         submitButton.disabled = true;
         
-        // Simulate form submission (replace with actual API call)
+        // Submit form to Formspree
         try {
-            // In a real implementation, you would send data to your backend
-            // await fetch('/api/submit-application', {
-            //     method: 'POST',
-            //     headers: { 'Content-Type': 'application/json' },
-            //     body: JSON.stringify(data)
-            // });
+            const response = await fetch('https://formspree.io/f/mlggzenv', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
             
-            // Simulate network delay
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            if (!response.ok) {
+                throw new Error('Form submission failed');
+            }
             
             // Show success message
             showSuccessMessage();
